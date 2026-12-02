@@ -775,3 +775,196 @@ Client
 **Trainer tip:** Spend more time on the difference between a server and a client, DHCP, DNS, file sharing and domain login. These fundamentals are especially useful for fresher Desktop Support, Service Desk and IT Support interviews.
 
 For the next class, a natural continuation would be **IP addressing, subnet mask, default gateway, DNS, DHCP and LAN networking**, with practical troubleshooting exercises.
+# **Difference Between Nano Server vs Docker Container**
+
+First, understand one important thing: **Nano Server and Docker Containers are not competitors. They are two different concepts, and they can work together.**
+
+- **Nano Server** is a lightweight Windows Server environment / container base image.
+- **Docker Container** is an isolated environment used to package and run an application with its dependencies.
+
+## **1. What is Nano Server?**
+
+[Microsoft Makes the Case for Windows Server 2016 -- Redmondmag.com](https://images.openai.com/static-rsc-4/LYL4ZvZW6814azxOFilx6zJNu0ujZ5hxUXhjPNOMW6bk5Oi65tK3pXuGmxrLp44Fde567Pe0veI7nI694RbCo5CqJrwaCXhKzlOzA5fRQAYWsFCcALoDmXHLFS9MBJf_XQQsOaBPJ6tJzpFXyi_ybU6rxlRHYtNP6IBvuPRTlnA?purpose=inline)
+
+[redmondmag.com](https://redmondmag.com/articles/2016/10/18/the-case-for-windows-server-2016.aspx?utm_source=chatgpt.com)
+
+Nano Server is a minimal-footprint Windows Server environment designed for specific workloads.
+
+**Example:**
+
+Suppose you want to run a lightweight application on Windows.
+
+Instead of using a complete Windows Server with GUI, you can use a Nano Server container image if your application supports it.
+
+Features:
+
+- Very lightweight.
+- No traditional GUI.
+- Minimal operating system components.
+- Smaller attack surface.
+- Supports specific container workloads.
+
+## **2. What is a Docker Container?**
+
+[How to Dockerize Machine Learning Applications Built with H2O, MLflow, FastAPI, and Streamlit | by Kenneth Leung | TDS Archive | Medium](https://images.openai.com/static-rsc-4/NR1XroK_WhZcyAP-YgEbXA3q9mdgm-UqVRt-_9zhmjt5yofDNuNwZwcPv44NQBL0-Q-G_YBVnQKjrGbw_XRe-N7NRHyrics5ouBMjpldmvoiwzKZDXeIRob0uV4xFHhauVknU_Mt2JcdpBA_nSYAdodfXnlqtnrxAtpn-r_Ev-c?purpose=inline)
+
+[medium.com](https://medium.com/data-science/how-to-dockerize-machine-learning-applications-built-with-h2o-mlflow-fastapi-and-streamlit-a56221035eb5?utm_source=chatgpt.com)
+
+Docker Containers allow developers to package applications along with their required dependencies into isolated environments.
+
+**Example:**
+
+Suppose you have three applications:
+
+- HR Management System
+- Payroll Application
+- Employee Portal
+
+You can run each application in a separate Docker container on the same host.
+
+Each container has its own application environment.
+
+Features:
+
+- Application isolation.
+- Portable deployment.
+- Lightweight compared to separate VMs.
+- Faster application deployment.
+- Easy scaling and management.
+
+## **3. Nano Server vs Docker Container**
+
+| Feature             | Nano Server                          | Docker Container                         |
+| ------------------- | ------------------------------------ | ---------------------------------------- |
+| What is it?         | Minimal Windows Server environment   | Application isolation environment        |
+| Purpose             | Provide a lightweight OS environment | Run applications in isolation            |
+| GUI                 | No traditional GUI                   | Depends on the containerized application |
+| Resource usage      | Minimal footprint                    | Generally lightweight                    |
+| Management          | Remote management                    | Docker CLI / container tools             |
+| Application support | Specific supported workloads         | Depends on container image and runtime   |
+| Example             | Nano Server base image               | HR application container                 |
+
+## **4. How do they work together?**
+
+This is the most important concept for your students.
+
+[Understanding Docker "Container Host" vs. "Container OS" for Linux and Windows Containers](https://images.openai.com/static-rsc-4/zfj9LX1z0K8KLE3R8dCYfH1aCISSXthU6KplMGpwaSpv1-UwoDajqhNRHNTlCtk4UXLYyo7pRqXXYlX4A0n9b_R9IquRj9zJfvmBL5MtAZxcYjfsCahX-J1nQ9Jo5gCkRyTnEJUest_BlkzkkB_3TYDoUPBFaBcmRm2N3vW4GUQ?purpose=inline)
+
+[floydhilton.com](https://www.floydhilton.com/docker/2017/03/31/Docker-ContainerHost-vs-ContainerOS-Linux-Windows.html?utm_source=chatgpt.com)
+
+Imagine the following architecture:
+
+**Physical Windows Server**
+
+Host operating system
+
+**Container Runtime**
+
+Docker-compatible container runtime
+
+**Container 1**
+
+Nano Server image
+
+Application A
+
+**Container 2**
+
+Server Core image
+
+Application B
+
+Here:
+
+- Windows Server provides the host environment.
+- Container runtime manages containers.
+- Nano Server or Server Core images provide the container environment.
+- Applications run inside the containers.
+
+## **5. Practical example using Docker**
+
+Let's see how to download a Nano Server image.
+
+Open PowerShell or Docker CLI on a configured Windows container host.
+
+**Step 1: Download Nano Server image**
+
+```
+docker pull mcr.microsoft.com/windows/nanoserver:ltsc2022
+```
+
+**Step 2: Check downloaded images**
+
+```
+docker images
+```
+
+**Step 3: Run a Nano Server container**
+
+```
+docker run -it mcr.microsoft.com/windows/nanoserver:ltsc2022 cmd
+```
+
+**Step 4: Check the container environment**
+
+Inside the container:
+
+```
+hostname
+```
+
+You are now working inside a Nano Server container.
+
+Note: This example requires a compatible Windows container host, container runtime and matching Windows version compatibility. The exact image tag should match your host environment.
+
+## **6. Understand with a simple real-world analogy**
+
+Imagine a restaurant:
+
+[Small Commercial Kitchen Setup: Maximize Efficiency in Limited Space - MixHoReCa](https://images.openai.com/static-rsc-4/ej60d0cNjHn7uwMLw5FGoeU3OcUYzdQqQMnbuMb7yXAvVB5kddvoHIbqVeJZSGJRr320IhxBZteE1cT7sigcuK0NViEh0p-Gn-nVPAmbtRf4ofoU4JpTJ8l7sFHudDokoGdj5OheTXr2YJDQ5CDXcOOMD6gPsGLzQBx2Ytlohjw?purpose=inline)
+
+**Nano Server = Kitchen**
+
+A lightweight environment with the necessary facilities to prepare specific dishes.
+
+[Апорт Актобе. Доставка еды Актобе. Меню Апорт Актобе.  - Актобе](https://images.openai.com/static-rsc-4/G8gan5WKNbbh_gDoEKYK0r8rWwSVfzLjZk-yKaN6xNmig02lC0YF6Al7H3Viir7DDQGUlC3QnbQE4jkTej5rO5JqCRPE-XDXNYzLr4HRTEnLgMtBQQ7lsdlMsM2OAb1CJjSqBHae_uZ1HL014aOS62MVtIqiCkrxfCw0rMdOUzs?purpose=inline)
+
+**Docker Container = Packed meal**
+
+A packaged application environment that can be deployed and run independently.
+
+## **7. Interview questions**
+
+**Q1. Is Nano Server a Docker container?**
+
+No. Nano Server is a Windows Server environment that can be used as a container base image. Docker containers are isolated running application environments.
+
+**Q2. Can Docker run Nano Server images?**
+
+Yes, using a compatible Windows container runtime and host.
+
+**Q3. What is the main purpose of Docker?**
+
+To package, deploy and run applications in isolated containers.
+
+**Q4. Can multiple Docker containers run on one server?**
+
+Yes. Multiple containers can run on the same compatible host.
+
+**Q5. What is the difference between a Docker image and a Docker container?**
+
+- Image = Blueprint or template.
+- Container = Running instance created from that image.
+
+## **Final revision**
+
+**Remember these two definitions:**
+
+- Nano Server = Lightweight Windows Server environment.
+- Docker Container = Isolated environment to run an application.
+
+**Nano Server can be used inside a Docker container as its base image.**
+
+**Ask your students:** If I want to run three different applications on one Windows Server without creating three separate virtual machines, which technology would I use?
+
+Expected answer: Docker Containers.
