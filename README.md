@@ -1,11 +1,3 @@
-# **2-Hour Training Session: Server and Client Fundamentals**
-
-
-
-Trainer Lesson Plan
-
-Beginner IT Support / Desktop Support
-
 
 
 **Session topic:** Understanding Servers, Clients, Windows Server and Windows Client Operating Systems.
@@ -35,41 +27,7 @@ By the end of the two-hour session, students should be able to:
 8. Perform basic networking and client troubleshooting.
 9. Answer common beginner-level IT interview questions.
 
-## **2. Two-hour session breakdown**
 
-# **120 Minutes**
-
-# **45 min**
-
-Server fundamentals
-
-# **35 min**
-
-Client fundamentals
-
-# **20 min**
-
-Practical demonstration
-
-# **20 min**
-
-Interview preparation
-
-| Time    | Topic                               | Duration |
-| ------- | ----------------------------------- | -------- |
-| 00–10   | Introduction: What is a server?     | 10 min   |
-| 10–20   | Where are servers used?             | 10 min   |
-| 20–30   | Types of servers                    | 10 min   |
-| 30–40   | Windows Server explained            | 10 min   |
-| 40–45   | Server real-world scenario          | 5 min    |
-| 45–55   | What is a client?                   | 10 min   |
-| 55–65   | Windows Client OS                   | 10 min   |
-| 65–75   | Server vs Client                    | 10 min   |
-| 75–80   | Client-server communication         | 5 min    |
-| 80–90   | Practical: IP and connectivity      | 10 min   |
-| 90–100  | Practical: Shared folder            | 10 min   |
-| 100–110 | Interview questions 1–10            | 10 min   |
-| 110–120 | Interview questions 11–20 and recap | 10 min   |
 
 # **PART 1 – Understanding Servers**
 
